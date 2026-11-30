@@ -15,6 +15,9 @@ function main(): void {
   if (LINE.trim().length === 0) {
     throw new Error("excuse must not be only whitespace");
   }
+  if (!/monday/i.test(LINE)) {
+    throw new Error("excuse must be about Monday");
+  }
   const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(dir, { recursive: true });
   writeFileSync(`${dir}/entry.txt`, LINE, "utf8");
